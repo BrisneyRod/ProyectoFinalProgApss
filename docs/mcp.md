@@ -75,7 +75,7 @@ Ejemplos de llamadas en el Inspector:
 
 El 2026-12-07 se ejecutó `uv run --project mcp_server pytest -q`: **7 pruebas pasaron** en total. Tres conectan un cliente MCP en memoria y verifican las herramientas con la base empaquetada y una fixture sintética. Cuatro cubren el parser y el constructor SQLite: archivo completo, coordenadas incorrectas, valor fuera de rango, generación de 15 552 observaciones, conversión de `-999` a `NULL` y fecha de fin de febrero bisiesto.
 
-La CI de Flutter propuesta en el PR #1 todavía no ejecuta estas pruebas Python. Al integrar las ramas, se debe añadir al workflow la sincronización de `mcp_server/` y la ejecución de `pytest` para que este servidor también quede verificado en cada PR.
+El workflow `.github/workflows/flutter-ci.yml` ejecuta `uv sync --project mcp_server --extra dev` y `uv run --project mcp_server pytest -q` además de las comprobaciones de Flutter. La ejecución de CI sobre la rama combinada queda pendiente hasta publicar esta integración.
 
 Referencias oficiales consultadas:
 
