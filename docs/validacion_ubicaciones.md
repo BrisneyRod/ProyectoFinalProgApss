@@ -71,7 +71,7 @@ Referencias oficiales: [API mensual](https://power.larc.nasa.gov/docs/services/a
 
 ## 5. Siguientes verificaciones antes de integrar los datos
 
-1. Completar la revisión externa de representatividad de los puntos si el equipo quiere nombrar rasgos geológicos más precisos que los del material del curso.
-2. Implementar modelos y repositorios Dart/SQLite que expongan fuente, coordenada, unidad, periodo y notas sin reinterpretar valores.
-3. Definir qué resúmenes se presentan por variable y verificar los cálculos con reglas específicas; en particular no convertir tasas `mm/day` en totales mensuales sin una operación explícita.
-4. Actualizar la especificación/contrato compartido mediante revisión coordinada; estos CSV no aprueban por sí mismos el ranking ni la comparación con Marte.
+1. **Representatividad espacial:** la carga conserva las coordenadas del material del curso. Si el equipo quiere afirmar que un punto representa un rasgo geológico más específico, debe respaldarlo con una fuente espacial independiente y coordinar cualquier cambio de coordenadas y descarga.
+2. **Revisión e integración del código:** los modelos, el repositorio SQLite y las fichas ya están implementados en la rama del Integrante 1 y presentados en el PR #2. Queda pendiente completar la revisión cruzada e integrar el PR; no son tareas de implementación pendientes.
+3. **Interpretación temporal:** la ficha muestra las observaciones mensuales de origen con un selector de período; no calcula promedios ni totales adicionales. Si se agregan resúmenes derivados, primero se debe definir y probar una regla por variable. En particular, `PRECTOTCORR` se expresa en `mm/day` y no debe sumarse como si fuera un total mensual.
+4. **Contrato compartido:** revisar y acordar los contratos y cambios de alcance antes de integrar los módulos. La inclusión de estos CSV no aprueba por sí sola un ranking ni una comparación con Marte.

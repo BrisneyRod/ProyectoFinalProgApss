@@ -1,14 +1,20 @@
-# Dataset local de preparación
+# Base SQLite local empaquetada
 
-`marsmatch.sqlite` es una base SQLite generada a partir de los CSV originales de [`data/raw/nasa_power/`](../raw/nasa_power/). Se construye de forma reproducible con:
+`data/processed/marsmatch.sqlite` se genera de forma reproducible desde los CSV originales de NASA POWER en [`data/raw/nasa_power/`](../raw/nasa_power/):
 
 ```powershell
 python tools/build_climate_db.py
+Copy-Item data/processed/marsmatch.sqlite assets/data/marsmatch.sqlite -Force
 ```
 
-La base contiene seis ubicaciones, nueve variables, seis registros de procedencia y 15 552 observaciones mensuales (6 × 9 × 24 × 12), de enero de 2001 a diciembre de 2024. No importa la columna anual `ANN`; la tabla `observations` guarda cada mes con inicio y fin de período. El valor `-999`, si aparece en una futura respuesta, se conserva como `NULL`.
+La copia de `assets/data/` es el asset que Flutter empaqueta, según `pubspec.yaml`. Mantener ambos archivos sincronizados después de regenerar la base. `SeedDatabase` copia el asset al directorio privado de bases de datos de Android en el primer uso y abre esa copia en modo de solo lectura.
 
-El esquema relaciona `locations`, `variables`, `data_sources` y `observations`, con clave primaria por ubicación, variable y período para impedir duplicados. La tabla `data_sources` conserva URL, fecha de descarga, cobertura, nombre de archivo original, SHA-256 y estado de validación.
+La base contiene seis ubicaciones, nueve variables, seis registros de procedencia y 15 552 observaciones mensuales (6 x 9 x 24 x 12), desde enero de 2001 hasta diciembre de 2024. No importa la columna anual `ANN`. Cada observación conserva el inicio y fin de su período; los valores faltantes se guardan como `NULL`, nunca como cero.
 
-**Estado actual:** base de preparación. Las fuentes tienen `validation_status = validated` únicamente para integridad estructural, metadatos, faltantes y filtros amplios de plausibilidad explicados en [`docs/validacion_ubicaciones.md`](../../docs/validacion_ubicaciones.md). Esto no certifica mediciones locales ni la equivalencia de un lugar con Marte. Este archivo aún no se declara asset empaquetado para Flutter: la decisión de empaquetado y el contrato compartido siguen sujetos al estado de `docs/arquitectura.md` y `docs/contratos_datos.md`.
+El esquema relaciona `locations`, `variables`, `data_sources` y `observations`. La clave primaria evita observaciones duplicadas para una misma ubicación, variable y período. Las fuentes conservan URL, fecha de consulta, cobertura, nombre del archivo original, SHA-256 y estado de validación.
 
+## Estado de implementación
+
+La base empaquetada, los modelos de dominio, `LocationRepository`, `SqliteLocationRepository`, el explorador y el detalle ambiental ya están implementados en la rama del Integrante 1 y forman parte del PR #2. Están pendientes de revisión e integración; no son implementación faltante. Las pruebas del repositorio están en `test/features/locations/data/local/sqlite_location_repository_test.dart`.
+
+El estado `validated` solo representa las comprobaciones acotadas de archivo, metadatos, faltantes y plausibilidad descritas en [`docs/validacion_ubicaciones.md`](../../docs/validacion_ubicaciones.md). No certifica mediciones de estaciones locales, representatividad geológica ni equivalencia con Marte. NASA POWER sigue siendo un producto de grilla/modelo.
