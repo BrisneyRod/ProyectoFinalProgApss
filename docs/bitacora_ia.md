@@ -20,8 +20,18 @@
 3. **Empaquetado Python incompleto:** el primer `pytest` falló al importar `marsmatch_mcp` porque no estaba configurado el descubrimiento del paquete desde `src/`. Se añadió la configuración de `setuptools` en `mcp_server/pyproject.toml`; la reejecución pasó.
 4. **Espacios finales en Markdown:** `git diff --check` detectó espacios al final de líneas de `docs/mcp.md`; se limpiaron antes del commit.
 
-**Verificación ejecutada:** `uv sync --locked --project mcp_server --extra dev`, `uv run --project mcp_server pytest -q` (3 pruebas pasaron), `python -m compileall` sobre servidor y pruebas, y `git diff --check`.
+**Verificación ejecutada:** `uv sync --locked --project mcp_server --extra dev`, `uv run --project mcp_server pytest -q` (7 pruebas pasaron), `python -m compileall` sobre servidor y pruebas, y `git diff --check`.
 
 **Evidencia/cambio:** rama `feat/integrante-1-mcp`, commit `db24731`; documentación en `docs/mcp.md`; código y pruebas en `mcp_server/`.
 
 **Pendiente:** revisión del Integrante 2, integrar al workflow de CI y añadir aquí las futuras decisiones y verificaciones del equipo.
+
+## Entrada 2 — pruebas del constructor de datos
+
+**Solicitud y objetivo:** ampliar la verificación de la responsabilidad de datos del Integrante 1 mientras siguen pendientes las revisiones de integración.
+
+**Cambio:** se añadieron cuatro pruebas para `tools/build_climate_db.py`, usando CSV sintéticos identificados en las pruebas como fixtures. Cubren estructura, coordenadas, valores fuera de límites amplios y la creación de la base con seis ubicaciones, nueve variables, 15 552 observaciones, `-999` convertido a `NULL` y fin de mes bisiesto. Se corrigió además el docstring del constructor, que decía incorrectamente que la base aún no se empaquetaba.
+
+**Error del agente detectado:** pytest no encontró el namespace `tools` al importar el constructor desde la carpeta de pruebas. Un intento de configurar la ruta en pytest no resolvió el aislamiento de importación. Se cambió la prueba para cargar el archivo por su ruta absoluta derivada de `__file__`; `uv run --project mcp_server pytest -q` pasó con siete pruebas.
+
+**Estado:** pruebas locales verificadas; queda incluirlas en el workflow de CI junto con el resto de pruebas Python.

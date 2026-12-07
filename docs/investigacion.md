@@ -52,7 +52,7 @@ uv sync --locked --project mcp_server --extra dev
 uv run --project mcp_server pytest -q
 ```
 
-Resultado observado: **3 pruebas pasaron**. Las pruebas usan un cliente MCP en memoria; consultan el asset SQLite real y una fixture sintética para comprobar herramientas, filtrado de fuentes rechazadas, valores `null`, entrada tipo inyección SQL y bloqueo de escritura.
+Resultado observado: **7 pruebas pasaron**. Tres usan un cliente MCP en memoria y consultan el asset SQLite real o una fixture sintética para comprobar las herramientas, el filtrado de fuentes rechazadas, valores `null`, entrada tipo inyección SQL y bloqueo de escritura. Cuatro ejercitan el parser y constructor de la base con CSV sintéticos: estructura completa, coordenadas, plausibilidad, conversión del sentinel `-999` a `NULL`, fechas mensuales y cantidad de observaciones.
 
 Durante el desarrollo se detectaron y corrigieron estos errores del agente:
 

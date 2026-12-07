@@ -1,7 +1,8 @@
-"""Build the MarsMatch staging SQLite database from original NASA POWER CSVs.
+"""Build the MarsMatch source SQLite database from NASA POWER CSVs.
 
 Run from any directory with: python tools/build_climate_db.py
-The generated database is a local preparation artifact, not yet a packaged app asset.
+The generated database is data/processed/marsmatch.sqlite. Copy it to
+assets/data/marsmatch.sqlite to update the packaged Flutter seed.
 """
 
 from __future__ import annotations
