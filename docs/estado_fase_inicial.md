@@ -1,4 +1,4 @@
-﻿# Estado de la fase inicial compartida — MarsMatch
+# Estado de la fase inicial compartida — MarsMatch
 
 **Fase:** idea y alcance (fase 1 del ciclo del curso), con borradores de fases posteriores preparados para facilitar la coordinación.  
 **Repositorio oficial:** `https://github.com/BrisneyRod/ProyectoFinalProgApss.git`  
@@ -15,6 +15,11 @@
 | Contrato de datos para integrar UI y datos | `docs/contratos_datos.md` | Borrador; necesita acuerdo de ambos antes de considerarse interfaz estable |
 | Responsabilidades y límites de agentes | `docs/division_trabajo_agentes.md` | Propuesta basada en la división informada por el integrante 1; falta revisión del compañero |
 | Instrucciones persistentes para agentes | `AGENTS.md` | Preparadas; deben ser incluidas en el repositorio para que apliquen a ambos agentes locales |
+| CSV mensuales NASA POWER para seis ubicaciones | `data/raw/nasa_power/` | Descargados de nuevo desde el endpoint indicado por el material del curso; estructura, cobertura, metadatos y controles amplios de plausibilidad documentados en `docs/validacion_ubicaciones.md` |
+| Base SQLite de datos climáticos | `data/processed/marsmatch.sqlite` | Generada con script reproducible; 15 552 observaciones mensuales; fuentes validadas dentro del alcance acotado documentado |
+| Esqueleto de aplicación Android Flutter | `pubspec.yaml`, `android/`, `lib/main.dart` | Inicializado en el repositorio oficial con destino Android |
+| Asset y acceso SQLite desde Dart | `assets/data/`, `lib/features/locations/` | Seed empaquetada, copia local de solo lectura, modelos de dominio y `LocationRepository`/SQLite implementados |
+| Explorador y ficha ambiental (Integrante 1) | `lib/features/locations/presentation/` | Implementación funcional inicial: catálogo, detalle, selector mensual, unidades, fuentes, cobertura, límites y estados de carga/error |
 
 ## Decisiones ya expresadas
 
@@ -40,4 +45,4 @@ Puede iniciar bocetos visuales, componentes y navegación de explorador/detalle 
 
 ## Qué no significa este estado
 
-Los documentos son artefactos de planificación, no implementación. El repositorio no tiene todavía esqueleto Flutter, datasets descargados/verificados, base SQLite, pruebas, MCP funcional ni pipeline. Esos resultados deben ganarse con trabajo y evidencia posteriores.
+Los documentos de fase inicial son artefactos de planificación. Al 2026-12-01, el repositorio ya tiene esqueleto Flutter Android y la primera capa de datos Dart/SQLite. El flujo principal ya cuenta con pantallas funcionales iniciales; el diseño visual compartido, la verificación en dispositivo, tests automatizados, MCP funcional y pipeline siguen pendientes. Los CSV NASA POWER y la base SQLite están presentes con el alcance de validación descrito en `docs/validacion_ubicaciones.md`; no deben confundirse con datos meteorológicos de estaciones locales ni con una equivalencia científica con Marte.

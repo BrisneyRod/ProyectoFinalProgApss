@@ -136,6 +136,12 @@ Se propone SQLite como almacenamiento local consultable y estructurado, conforme
 
 El esquema lógico mínimo debe poder relacionar ubicaciones, variables, observaciones temporales y fuentes. Claves estables y restricciones de unicidad evitarán duplicados. El diseño SQL concreto y migraciones se documentarán antes de escribir el código de persistencia.
 
+### Implementación actual de la capa climática
+
+La primera integración Android usa el SQLite generado por `tools/build_climate_db.py`, empaquetado como `assets/data/marsmatch.sqlite`. `SeedDatabase` lo copia al directorio privado de bases del dispositivo la primera vez que se consulta y abre la copia en modo de solo lectura. El nombre `marsmatch_seed_v1.sqlite` identifica la versión del esquema; un cambio incompatible debe incrementar esa versión y empaquetar una nueva seed. `SqliteLocationRepository` implementa el catálogo y el detalle ambiental sobre el contrato conceptual de `docs/contratos_datos.md`.
+
+Esta capa entrega datos y procedencia; no define pantallas ni comparación con Marte. El contrato compartido y la estrategia de evolución del seed conservan el estado de revisión indicado al inicio del documento.
+
 ## 8. Flujo de datos
 
 1. Obtener cada dataset desde su fuente identificada y conservar el original fuera de modificaciones manuales no trazables.

@@ -1,0 +1,1 @@
+"""MarsMatch local MCP server."""
