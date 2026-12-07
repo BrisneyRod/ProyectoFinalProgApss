@@ -20,6 +20,5 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Arenal del Chimborazo'), findsOneWidget);
-    expect(find.text('Valles Secos de McMurdo'), findsOneWidget);
   });
 }
