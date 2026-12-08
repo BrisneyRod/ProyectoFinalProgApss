@@ -1,8 +1,41 @@
+# Investigación aplicada fuera del contenido de clase: pruebas end-to-end en Flutter
+
+**Tema de investigación:** pruebas de extremo a extremo (E2E) con el paquete oficial `integration_test` de Flutter.
+**Aplicación en MarsMatch:** recorrido real desde Inicio hasta el catálogo SQLite y la ficha de un lugar.
+
+## Qué investigué y por qué importa
+
+La documentación oficial de Flutter distingue las pruebas unitarias y de widgets, que aíslan piezas de código, de las pruebas de integración, que verifican el comportamiento de la aplicación completa. Flutter también las denomina pruebas end-to-end o GUI. Investigué cómo configurar `integration_test`, lanzar la app en un emulador Android e interactuar con ella usando el mismo `WidgetTester` de Flutter.
+
+Esto es pertinente a MarsMatch porque las pruebas de widgets existentes usan repositorios de prueba; por sí solas no demuestran que la app real abra la base SQLite empaquetada, recorra sus pantallas y cargue una ficha correctamente. La rúbrica menciona expresamente pruebas de extremo a extremo como ejemplo de investigación aplicada. MCP se mantiene documentado abajo como parte del proyecto, pero no lo presento aquí como el tema nuevo porque fue contenido visto en clase.
+
+## Fuentes consultadas
+
+- [Flutter: Integration testing concepts](https://docs.flutter.dev/cookbook/testing/integration/introduction) — diferencia pruebas unitarias/widgets de pruebas de la aplicación completa y describe las limitaciones de `integration_test`.
+- [Flutter: Check app functionality with an integration test](https://docs.flutter.dev/testing/integration-tests) — configuración, estructura del archivo, interacciones y ejecución en dispositivos Android/emuladores.
+
+## Cómo lo apliqué al código
+
+- Añadí `integration_test` como dependencia de desarrollo del SDK Flutter en `pubspec.yaml` y actualicé `pubspec.lock`.
+- Añadí `integration_test/app_test.dart`. Lanza el `main()` real de MarsMatch, pulsa «Explorar los 6 lugares», comprueba los seis registros cargados y abre la ficha de Arenal del Chimborazo para comprobar sus datos y referencias.
+- La ruta cubre conjuntamente la interfaz, navegación, repositorio SQLite y asset empaquetado; no inyecta un repositorio falso.
+
+## Resultados, límites y verificación
+
+Comando para reproducirlo con un emulador conectado: `flutter test integration_test/app_test.dart -d <device-id>`.
+Resultado observado el 2026-12-08: **1 prueba E2E pasó** en el emulador Android 14 (API 34). La primera ejecución encontró una expectativa ambigua: «Lugares» aparece tanto en la barra superior como en la navegación inferior. Ajusté el test para comprobar las dos apariciones; en la siguiente ejecución el recorrido completo pasó. La integración se ejecuta localmente en un emulador y no se ha añadido al workflow de CI. Esta prueba no verifica diálogos nativos de permisos, comparación ambiental ni uso sin Internet. Flutter indica que el paquete oficial `integration_test` no puede interactuar con interfaces nativas del sistema.
+
+Durante la preparación corregí el import de `Scrollable` que faltaba y la expectativa «Cráter Haughton» por el nombre real «Cráter Haughton». El fallo de ejecución fue solamente del selector duplicado descrito arriba; no se detectó un defecto de la app en este recorrido.
+
+**Archivos de la investigación:** `integration_test/app_test.dart`, `pubspec.yaml`, `pubspec.lock` y esta sección. El cambio todavía está en una rama local y no tiene commit ni PR.
+
+---
+
 # Investigación aplicada — servidor MCP local de MarsMatch
 
-**Estado:** borrador preparado por el Integrante 1; pendiente de revisión del equipo.
+**Complemento del proyecto (MCP):** implementación del servidor local de consulta. No se presenta como la investigación nueva de este documento porque el curso ya cubrió MCP.
 **Fecha:** 2026-12-07
-**Tema:** uso del Model Context Protocol (MCP) para consultar datos ambientales locales desde un agente de desarrollo.
+**Tema complementario:** uso del Model Context Protocol (MCP) para consultar datos ambientales locales desde un agente de desarrollo.
 
 ## 1. Qué se investigó y por qué
 
@@ -61,4 +94,4 @@ Durante el desarrollo se detectaron y corrigieron estos errores del agente:
 3. La primera ejecución de pytest no podía importar `marsmatch_mcp` porque faltaba configurar el empaquetado del directorio `src/`. Se añadió `setuptools` con descubrimiento de paquetes y pytest pasó.
 4. `git diff --check` detectó espacios finales en el borrador Markdown. Se quitaron antes de guardar el cambio.
 
-La CI ya ejecuta las pruebas Python junto con análisis y pruebas Flutter, y la compilación del APK. El workflow del PR #3 terminó en éxito (run 47937652167). La documentación de investigación permanece como borrador hasta que el equipo revise su contenido y confirme el alcance MCP exigido por la rúbrica.
+La CI ya ejecuta las pruebas Python junto con análisis y pruebas Flutter, y la compilación del APK. El workflow del PR #3 terminó en éxito (run 47937652167). La investigación E2E documentada al inicio de este archivo sí corresponde al tema nuevo aplicado. Esta sección MCP queda como documentación complementaria del proyecto, sujeta a revisión del equipo.
