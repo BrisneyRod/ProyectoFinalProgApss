@@ -1,0 +1,9 @@
+[run]
+branch = True
+include =
+    mcp_server/src/marsmatch_mcp/*.py
+    tools/build_climate_db.py
+
+[report]
+show_missing = True
+skip_covered = False

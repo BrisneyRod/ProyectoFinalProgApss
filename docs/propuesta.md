@@ -25,7 +25,7 @@ El MVP está dirigido a estudiantes y público general interesados en explorar M
 - Exploración de seis lugares terrestres: Arenal del Chimborazo, Sierra Negra (Galápagos), Desierto de Atacama, Valle de la Muerte, Cráter Haughton y Valles Secos de McMurdo.
 - Ficha por lugar con las variables ambientales disponibles, unidades, período de observación y fuente de datos.
 - Presentación comprensible de los datos, con visualizaciones comparativas cuando el alcance y los datos estén definidos.
-- Persistencia local y consulta de datos disponibles sin conexión, de acuerdo con una estrategia de almacenamiento que se decidirá en la especificación y arquitectura.
+- Persistencia local y consulta sin conexión con SQLite empaquetado; la elección está implementada y documentada en `docs/arquitectura.md`.
 - Sección de fuentes y límites para ayudar al usuario a interpretar la información.
 - Comparación con Marte y ranking únicamente si la investigación confirma variables comparables, una referencia adecuada y un método justificable antes de implementarlos.
 
@@ -38,7 +38,7 @@ El MVP está dirigido a estudiantes y público general interesados en explorar M
 
 ## Datos y fundamento científico
 
-El documento de datos adjunto identifica series mensuales de NASA POWER para los seis lugares, con cobertura indicada de 2001 a 2024 y variables como temperatura, precipitación, humedad relativa, radiación solar, índice UV, viento y presión. Estos archivos y enlaces son candidatos para la aplicación; antes de usarlos se verificará su descarga, estructura, cobertura efectiva, unidades, valores faltantes y correspondencia entre coordenadas y lugares.
+El material del curso identifica series mensuales de NASA POWER para los seis lugares, con cobertura indicada de 2001 a 2024 y variables como temperatura, precipitación, humedad relativa, radiación solar, índice UV, viento y presión. Los CSV y la base ya están en el repositorio; `docs/validacion_ubicaciones.md` describe sus comprobaciones estructurales, metadatos y límites de representatividad.
 
 Las condiciones de Marte y la selección de variables comparables todavía requieren investigación en fuentes científicas oficiales. No se asumirá que una variable terrestre de NASA POWER representa directamente una medición marciana equivalente. El método, sus pesos y el tratamiento de faltantes deberán documentarse y justificarse antes de presentar puntuaciones.
 
@@ -50,7 +50,7 @@ Las condiciones de Marte y la selección de variables comparables todavía requi
 - El diseño permite explicar las decisiones, los límites de los datos y, si se incluye, el cálculo de similitud.
 - La solución se mantiene acotada y sin servicios de pago.
 
-Los criterios verificables y escenarios Given/When/Then se definirán en la especificación del proyecto antes de implementar funcionalidades.
+Los criterios verificables y escenarios Given/When/Then están redactados en `spec/spec.md` y `spec/escenarios_bdd.md`; ambos documentos siguen pendientes de revisión y acuerdo entre los integrantes. El equipo decidió continuar sin aprobación del profesor.
 
 ## Fuera de alcance por ahora
 
@@ -64,12 +64,11 @@ Los criterios verificables y escenarios Given/When/Then se definirán en la espe
 
 El integrante 1 liderará la investigación y validación de datos, el análisis científico, los modelos y repositorios de datos, el cálculo de similitud si se aprueba, la exploración y detalle de lugares y el servidor MCP. El integrante 2 liderará la experiencia visual, la pantalla de inicio, el ranking y comparador si se validan, gráficos, favoritos, Agent Skill y CI/CD. Ambos definirán conjuntamente el MVP, la especificación, los contratos compartidos, la seguridad, las pruebas, las revisiones y la integración. La asignación podrá ajustarse para mantener una contribución equilibrada.
 
-## Decisiones pendientes antes de implementar
+## Decisiones de alcance y entregables pendientes
 
-- Verificar los seis datasets y registrar sus metadatos, calidad y limitaciones.
 - Elegir y citar referencias oficiales para las condiciones ambientales marcianas.
 - Determinar qué variables son comparables y a qué escala temporal y espacial.
 - Decidir si el índice de similitud y el ranking caben en el MVP después de justificar el método.
-- Acordar persistencia local, estructura de datos, arquitectura Flutter y contratos entre integrantes.
 - Definir la tarea recurrente del Agent Skill y cómo se medirá su mejora.
 - Confirmar fechas y condiciones de entrega con el aula virtual y el profesor.
+- Registrar los acuerdos reales de ambos integrantes sobre tema y alcance; no se obtuvo aprobación del profesor.

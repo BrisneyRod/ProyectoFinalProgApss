@@ -132,9 +132,9 @@ Los errores de almacenamiento se traducen a resultados comprensibles en la prese
 
 ## 7. Persistencia y consulta sin conexión
 
-Se propone SQLite como almacenamiento local consultable y estructurado, conforme al contexto del proyecto. Antes de implementarlo se decidirá si los datos se insertan como seed al primer inicio o si una base preconstruida se empaqueta con la aplicación. La elección deberá considerar tamaño, facilidad de actualización, licencias, validación reproducible y disponibilidad total en modo avión.
+La implementación seleccionada es una base SQLite preconstruida y empaquetada como asset. `SeedDatabase` copia la base al directorio privado de la app en el primer uso, y `SqliteLocationRepository` la consulta en modo de solo lectura. El flujo se verificó sin Internet; el resultado y sus límites de evidencia están en `docs/evidencia_integracion.md`.
 
-El esquema lógico mínimo debe poder relacionar ubicaciones, variables, observaciones temporales y fuentes. Claves estables y restricciones de unicidad evitarán duplicados. El diseño SQL concreto y migraciones se documentarán antes de escribir el código de persistencia.
+El esquema implementado relaciona ubicaciones, variables, observaciones temporales y fuentes. Las claves y restricciones evitan duplicados. Los cambios futuros de esquema o migraciones deberán documentarse y probarse antes de publicarse.
 
 ### Implementación actual de la capa climática
 
@@ -173,16 +173,13 @@ Antes de considerar la arquitectura implementada, las pruebas deben demostrar al
 - comportamiento ante ubicación inexistente y fallo de persistencia;
 - ejecución del flujo principal de exploración a detalle.
 
-Estas son metas de verificación; no indican que las pruebas o componentes ya existan.
+La integración actual cuenta con análisis y pruebas Flutter, pruebas Python para MCP y el constructor de datos, compilación del APK en CI y una verificación manual sin Internet reportada por el Integrante 2. La evidencia registrada y los artefactos aún por adjuntar están en `docs/evidencia_integracion.md`. Estos criterios siguen siendo la guía para futuras modificaciones y no implican que cada caso enumerado tenga una prueba automatizada dedicada.
 
-## 11. Decisiones por aprobar antes de codificar
+## 11. Decisiones y aprobaciones pendientes
 
-- Confirmar SQLite y elegir base preconstruida empaquetada o importación seed.
-- Aprobar nombres y campos finales de entidades y contratos.
-- Validar coordenadas y datasets de cada ubicación.
-- Acordar agregaciones y período que se mostrará en detalle.
+- Revisar y aprobar formalmente los nombres/campos del contrato compartido y los borradores de arquitectura y especificación.
+- Mantener los datos y sus límites conforme a `docs/validacion_ubicaciones.md`; no inferir representatividad local a partir de las coordenadas del producto NASA POWER.
 - Seleccionar fuentes marcianas y decidir si comparación/ranking entra en una revisión futura del MVP.
-- Acordar arquitectura de presentación y estado para integración con las pantallas del integrante 2.
-- Definir diseño de solo lectura y transporte del MCP local.
-- Definir versiones mínimas de Android y dispositivo/emulador de validación.
+- Definir la tarea y evaluación del Agent Skill según la rúbrica oficial.
+- Registrar la versión mínima de Android y el entorno de entrega cuando se confirme el criterio del curso.
 

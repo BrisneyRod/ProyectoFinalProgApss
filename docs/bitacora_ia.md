@@ -24,7 +24,7 @@
 
 **Evidencia/cambio:** rama `feat/integrante-1-mcp`, commit `db24731`; documentación en `docs/mcp.md`; código y pruebas en `mcp_server/`.
 
-**Pendiente:** revisión del Integrante 2, integrar al workflow de CI y añadir aquí las futuras decisiones y verificaciones del equipo.
+**Revisión e integración:** el código MCP recibió aprobación de BrisneyRod en el PR #3 y quedó integrado en `main` el 2026-12-07. La CI del PR #3 ejecutó el workflow combinado; sus referencias están en [`docs/evidencia_integracion.md`](evidencia_integracion.md). La revisión académica de este borrador aún corresponde al equipo.
 
 ## Entrada 2 — pruebas del constructor de datos
 
@@ -34,4 +34,30 @@
 
 **Error del agente detectado:** pytest no encontró el namespace `tools` al importar el constructor desde la carpeta de pruebas. Un intento de configurar la ruta en pytest no resolvió el aislamiento de importación. Se cambió la prueba para cargar el archivo por su ruta absoluta derivada de `__file__`; `uv run --project mcp_server pytest -q` pasó con siete pruebas.
 
-**Estado:** pruebas locales verificadas; queda incluirlas en el workflow de CI junto con el resto de pruebas Python.
+**Estado:** las cuatro pruebas del constructor quedaron integradas con las tres pruebas MCP en CI; el run del PR #3 terminó en éxito. Ver [`docs/evidencia_integracion.md`](evidencia_integracion.md).
+
+## Entrada 3 — integración de interfaz, SQLite y CI
+
+**Solicitud:** el Integrante 2 pidió integrar la vista Flutter con el repositorio SQLite real, incluir las pruebas Python del MCP en CI y revisar el flujo combinado.
+
+**Uso del agente:** preparar la rama de integración desde la rama que contenía SQLite y MCP, conectar el catálogo y las fichas al repositorio real, conservar Inicio y el tema visual, mantener Match sin puntuación de similitud, y añadir una prueba de navegación de UI más los pasos Python al workflow.
+
+**Herramientas usadas:** Codex para revisar/editar Flutter, pruebas y Markdown; Git/PowerShell para ramas y cambios; GitHub PR/Actions para revisar la integración y CI; Flutter/Dart y `uv`/pytest para análisis, compilación y pruebas. El resultado del emulador y del APK fue comprobado manualmente por el Integrante 2 y reportado al agente.
+
+**Decisiones y límites:** los Favoritos se mantienen durante la sesión; Match permite seleccionar dos lugares, pero no calcula similitud ni compara series ambientales. No se añadieron afirmaciones sobre equivalencia con Marte.
+
+**Integración:** PR #3 fusionado a `main` el 2026-12-07. BrisneyRod registró revisiones `APPROVED`; la CI del PR terminó correctamente. La evidencia técnica se enlaza en [`docs/evidencia_integracion.md`](evidencia_integracion.md).
+
+**Verificación manual reportada por el Integrante 2:** cinco pruebas Flutter y siete Python pasaron; catálogo y ficha de Arenal cargaron en un emulador sin Internet tras arranque en frío y se generó el APK release. Falta adjuntar al repositorio la captura o grabación, los datos del emulador y el hash del APK para que la evidencia sea reproducible.
+
+## Entrada 4 — Skill, seguridad y automatización de entrega
+
+**Solicitud:** completar tareas del Integrante 2 contra los extractos de rúbrica: Agent Skill con evidencia, modelo de seguridad, estado de interfaz/CI/cobertura/protección de `main`/APK desde CI, y README.
+
+**Uso del agente:** se creó `.agents/skills/marsmatch-delivery-review/SKILL.md` para revisar PRs y entregas contra requisitos y evidencia; se aplicó manualmente a Match y al estado de publicación del APK. El resultado y dos escenarios están en `docs/evaluacion_skill.md`. Esta sesión cargó las instrucciones explícitamente: la selección automática al reabrir el repositorio y una repetición independiente siguen pendientes.
+
+**Cambios:** se prepararon `docs/seguridad.md`, `.env.example`, `.coveragerc`, workflow OSV para `pubspec.lock` y `mcp_server/uv.lock`, reportes de cobertura Flutter/Python, artifact del APK con SHA-256 y job de GitHub Release al publicar un tag `v*`. El README enlaza al equipo, Skill, CI, seguridad, evidencia y checklist de rúbrica. Se añadieron dos pruebas widget para selección Match y favoritos durante la sesión.
+
+**Verificación ejecutada en esta rama:** `flutter analyze lib/main.dart test/widget_test.dart` terminó sin problemas. `uv run --project mcp_server pytest -q --cov --cov-report=term-missing --cov-report=xml:coverage/python.xml` pasó siete pruebas y reportó 87% total (89% paquete MCP; 85% constructor de datos). Dos intentos de `flutter test --coverage` no produjeron salida durante más de 45 segundos y se interrumpieron; por tanto, las dos pruebas widget nuevas requieren confirmación en CI. El run OSV, la creación real del Release, los ajustes de protección de `main` y las capturas del emulador también están pendientes.
+
+**Límite de la evidencia:** no se inventó aprobación del profesor ni resultado de escaneo, release o prueba automática. El conector no permitió leer la protección de ramas. La evaluación del Skill es una autoevaluación manual, no evidencia académica independiente.

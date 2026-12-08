@@ -3,6 +3,9 @@ name: Flutter CI
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -30,7 +33,7 @@ jobs:
       - name: Analyze
         run: flutter analyze
       - name: Run tests
-        run: flutter test
+        run: flutter test --coverage
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
@@ -40,6 +43,59 @@ jobs:
       - name: Install MCP test dependencies
         run: uv sync --project mcp_server --extra dev
       - name: Run MCP and data-builder tests
-        run: uv run --project mcp_server pytest -q
+        run: uv run --project mcp_server pytest -q --cov --cov-report=term-missing --cov-report=xml:coverage/python.xml
+
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: marsmatch-coverage-${{ github.sha }}
+          path: |
+            coverage/lcov.info
+            coverage/python.xml
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Build Android APK
         run: flutter build apk --release
+
+      - name: Generate APK checksum
+        run: sha256sum build/app/outputs/flutter-apk/app-release.apk > build/app/outputs/flutter-apk/SHA256SUMS.txt
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: marsmatch-android-${{ github.sha }}
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/flutter-apk/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Ensure tag points to main history
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - name: Download release APK
+        uses: actions/download-artifact@v8
+        with:
+          name: marsmatch-android-${{ github.sha }}
+          path: release
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/app-release.apk release/SHA256SUMS.txt --title "MarsMatch $GITHUB_REF_NAME" --generate-notes
