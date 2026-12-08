@@ -39,7 +39,7 @@ Archivos y cambio aplicado:
 
 ## 4. Resultados y límites
 
-El servidor publica las tres herramientas y puede consultar la base SQLite empaquetada. No necesita credenciales ni conexión de red para leerla. El prototipo no forma parte de la app móvil y todavía no se ha integrado al workflow de CI. La rama depende de la capa de datos del PR #2; la revisión cruzada y la integración siguen pendientes.
+El servidor publica las tres herramientas y puede consultar la base SQLite empaquetada. No necesita credenciales ni conexión de red para leerla. El prototipo no forma parte de la app móvil. Se integró en `main` mediante el PR #3 junto con la interfaz y la CI; las revisiones y el resultado del workflow están enlazados en [`docs/evidencia_integracion.md`](evidencia_integracion.md). Este avance de implementación no convierte en aprobado el borrador de investigación: sigue pendiente el acuerdo académico del equipo.
 
 Las anotaciones MCP de solo lectura son metadatos para el host, no un control de seguridad. La protección efectiva de esta implementación está en abrir SQLite con `mode=ro`, activar `query_only` y ofrecer únicamente operaciones de consulta con parámetros. El servidor solo debe configurarse en un host local de confianza.
 
@@ -61,4 +61,4 @@ Durante el desarrollo se detectaron y corrigieron estos errores del agente:
 3. La primera ejecución de pytest no podía importar `marsmatch_mcp` porque faltaba configurar el empaquetado del directorio `src/`. Se añadió `setuptools` con descubrimiento de paquetes y pytest pasó.
 4. `git diff --check` detectó espacios finales en el borrador Markdown. Se quitaron antes de guardar el cambio.
 
-El workflow de Flutter aún no ejecuta las pruebas Python. Falta coordinar con el Integrante 2 la inclusión de `uv sync` y `pytest` en CI después de integrar las ramas.
+La CI ya ejecuta las pruebas Python junto con análisis y pruebas Flutter, y la compilación del APK. El workflow del PR #3 terminó en éxito (run 47937652167). La documentación de investigación permanece como borrador hasta que el equipo revise su contenido y confirme el alcance MCP exigido por la rúbrica.

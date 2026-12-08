@@ -92,17 +92,17 @@ Una consulta no debe mezclar error con lista vacía. Se representará como estad
 - El diseño visual puede presentar resúmenes, pero no debe reinterpretar o recalcular los datos científicos sin una regla aprobada.
 - El contrato de comparación/ranking no se define aquí; queda condicionado a la validación científica y a una revisión aprobada de la especificación.
 
-## 6. Decisión provisional de almacenamiento
+## 6. Almacenamiento implementado
 
-Se propone SQLite como almacenamiento local de la aplicación. Para reducir complejidad y asegurar el uso sin conexión desde la primera apertura, se propone empaquetar una base local inicial con los datos ya verificados y copiarla al almacenamiento de la app en el primer inicio si la solución Flutter elegida lo requiere. La alternativa de importar CSV al iniciar solo se elegirá si aporta una ventaja concreta.
+La app usa SQLite local empaquetado en `assets/data/marsmatch.sqlite`. En el primer uso, `SeedDatabase` copia el asset al directorio privado de la app; el repositorio abre esa copia en modo de solo lectura. El catálogo y las fichas usan este repositorio, por lo que las consultas no requieren Internet. La implementación y el flujo sin conexión están descritos en `docs/arquitectura.md` y `docs/evidencia_integracion.md`.
 
-El esquema mínimo relacionará `locations`, `variables`, `observations` y `sources`, con claves estables y unicidad para evitar duplicados. El SQL y la estrategia de migraciones se definirán al crear la arquitectura ejecutable, antes de implementar persistencia.
+El esquema implementado relaciona `locations`, `variables`, `data_sources` y `observations`, con claves estables y restricciones para evitar duplicados. Cualquier cambio de contrato o migración futura requiere actualizar el esquema, este documento y las pruebas.
 
-## 7. Pendientes que no bloquean el inicio de UI
+## 7. Estado de integración y límites restantes
 
-El integrante 2 puede iniciar diseño visual y componentes de navegación usando los seis IDs y modelos conceptuales de este contrato. Puede usar datos de presentación claramente identificados como fixtures; no debe mostrarlos como mediciones reales.
+La interfaz ya consulta el repositorio de datos real. Las fixtures siguen siendo apropiadas para pruebas aisladas, pero deben identificarse como sintéticas y no mostrarse como mediciones NASA.
 
-Antes de mostrar valores ambientales reales, el integrante 1 debe validar datasets, coordenadas, unidades, cobertura y procedencia. Antes de implementar comparaciones, ranking o puntuaciones, ambos deben aprobar una actualización con fuentes marcianas y método reproducible.
+La capa de datos valida cobertura, coordenadas, unidades y procedencia dentro de los límites de `docs/validacion_ubicaciones.md`. La comparación con Marte, los gráficos derivados, el ranking y cualquier puntuación siguen condicionados a una actualización aprobada con fuentes y método reproducible.
 
 ## 8. Aprobación
 

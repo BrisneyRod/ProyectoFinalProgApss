@@ -1,6 +1,6 @@
 # Propuesta de alcance del MVP — MarsMatch
 
-**Estado:** borrador para revisión del equipo y del profesor
+**Estado:** borrador para revisión de ambos integrantes. El equipo continuará sin aprobación del profesor.
 **Versión:** 0.1
 **Fecha:** 2026-12-02
 **Relacionado con:** `docs/propuesta.md`, `spec/spec.md`, `spec/escenarios_bdd.md`
@@ -79,4 +79,5 @@ El reparto no cambia los contratos de datos por sí solo. Cualquier cambio en lo
 - [ ] Integrante 1 revisa esta propuesta.
 - [ ] Integrante 2 revisa esta propuesta.
 - [ ] Ambos acuerdan los puntos abiertos y actualizan la especificación y los escenarios BDD.
-- [ ] Se confirma con el profesor que el alcance cumple los requisitos de la clase.
+- [ ] Ambos integrantes acuerdan que el alcance cumple los requisitos disponibles de la clase.
+- La aprobación del profesor no se obtuvo; el equipo continuará sin presentarla como requisito cumplido.

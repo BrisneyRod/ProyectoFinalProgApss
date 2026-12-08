@@ -429,7 +429,7 @@ class _MatchPage extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: _PlaceSummary(label: 'Lugar A', location: locationA),

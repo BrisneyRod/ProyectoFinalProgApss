@@ -1,6 +1,6 @@
 ﻿# Especificación funcional y no funcional — MarsMatch
 
-**Estado:** borrador v0.1; pendiente de acuerdo de ambos integrantes y aprobación del alcance por el profesor  
+**Estado:** borrador v0.1; pendiente de acuerdo de ambos integrantes. El equipo continuará sin aprobación del profesor y no se afirma que exista.
 **Versión:** 0.1  
 **Base:** `docs/propuesta.md`  
 **Plataforma objetivo:** Android, aplicación Flutter/Dart, entrega del MVP como APK.
@@ -59,7 +59,7 @@ La comparación con Marte, puntuaciones, ponderaciones y ranking solo se incorpo
 ## 5. Requisitos no funcionales
 
 - **RNF-01 — Plataforma:** la aplicación se desarrollará con Flutter y Dart y su entrega objetivo será Android APK.
-- **RNF-02 — Persistencia local:** la solución almacenará localmente los datos necesarios para el uso sin conexión. La elección entre base de datos y otro formato se documentará en arquitectura antes de implementarse.
+- **RNF-02 — Persistencia local:** la app usa una base SQLite empaquetada como asset y una copia local de solo lectura para consultar los datos sin conexión; la decisión está descrita en `docs/arquitectura.md`.
 - **RNF-03 — Separación de responsabilidades:** interfaz, lógica de presentación, reglas del dominio y acceso a datos tendrán responsabilidades diferenciadas, con MVVM o alternativa justificada en `docs/arquitectura.md`.
 - **RNF-04 — Asincronía:** las operaciones asíncronas deberán comunicar estados de carga, éxito y error sin bloquear indebidamente la interfaz.
 - **RNF-05 — Trazabilidad científica:** todo dato ambiental visible deberá poder rastrearse hasta una fuente y metadatos de período y unidad.
@@ -81,23 +81,22 @@ La comparación con Marte, puntuaciones, ponderaciones y ranking solo se incorpo
 - **CA-09:** análisis y pruebas automatizadas se ejecutan en CI para cada pull request y el estado de la revisión queda visible en el repositorio.
 - **CA-10:** no se presenta un índice, porcentaje o ranking de similitud hasta aprobar una revisión de alcance con fuentes, método y pruebas documentadas.
 
-## 7. Supuestos y decisiones pendientes
+## 7. Estado de implementación y decisiones pendientes
 
-- Los seis CSV de NASA POWER mencionados en el material del curso son fuentes candidatas, no datos validados todavía.
-- Antes de incorporar cada dataset se comprobarán descarga, formato, columnas, unidades, cobertura real, valores faltantes y coordenadas.
-- Se debe determinar si las fichas muestran series mensuales completas, resúmenes por período o ambos; la decisión dependerá de los datos y del diseño acordado.
-- Se debe decidir el formato de almacenamiento local y la estrategia de carga inicial sin conexión.
-- Deben acordarse los modelos y contratos compartidos entre integrantes antes de desarrollar en paralelo.
-- El requisito académico permite usar y documentar un servidor MCP durante el desarrollo o construir uno propio. Construir un MCP local de solo lectura es la propuesta del equipo, pendiente de alcance y diseño.
-- Se seleccionó un Agent Skill propio como bloque avanzado; su tarea y evaluación se definirán conjuntamente con el integrante responsable.
-- Los criterios de rendimiento, accesibilidad y versiones mínimas de Android se concretarán al conocer dispositivos de prueba y el entorno disponible.
+- Los seis CSV NASA POWER ya se incorporaron y pasaron los controles estructurales y de plausibilidad acotados que describe `docs/validacion_ubicaciones.md`. La representatividad espacial no queda certificada.
+- Las fichas presentan observaciones mensuales originales, unidades, período, fuentes y límites; no calculan agregaciones científicas nuevas.
+- El almacenamiento elegido e implementado es SQLite empaquetado, con copia local de solo lectura para la app Android.
+- Los modelos y el repositorio compartido ya están implementados y consumidos por la interfaz; `docs/contratos_datos.md` continúa como borrador hasta su aprobación formal.
+- El servidor MCP local de solo lectura está implementado, integrado en `main` y verificado por CI. Su aceptación académica debe contrastarse con la rúbrica del curso.
+- El Agent Skill propio sigue pendiente de definir, implementar y evaluar.
+- Los criterios de rendimiento, accesibilidad y versión mínima de Android deben concretarse con la rúbrica y el dispositivo de entrega.
 
 ## 8. Trazabilidad académica
 
 | Evidencia esperada | Relación con esta especificación |
 |---|---|
 | `docs/propuesta.md` | Problema, usuarios, MVP, flujo y organización del equipo |
-| `spec/spec.md` | Requisitos y criterios de aceptación previos a la implementación |
+| `spec/spec.md` | Requisitos y criterios de aceptación; borrador pendiente de revisión y acuerdo |
 | `spec/escenarios_bdd.md` | Comportamiento esperado expresado en Given/When/Then |
 | `docs/arquitectura.md` | Capas, patrón, persistencia y decisiones tecnológicas |
 | `test/` e `integration_test/` | Verificación automatizada de reglas y flujo principal |

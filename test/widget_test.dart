@@ -38,6 +38,66 @@ void main() {
     );
     expect(find.text('Fuentes y referencias'), findsOneWidget);
   });
+
+  testWidgets('Favorites can be added and removed during the session', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MarsMatchApp(locationRepository: _FakeLocationRepository()),
+    );
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Lugares'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Añadir a favoritos').first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Favoritos'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Arenal del Chimborazo'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Quitar de favoritos').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Aún no tienes favoritos'), findsOneWidget);
+  });
+
+  testWidgets('Match selectors update the two displayed place names', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MarsMatchApp(locationRepository: _FakeLocationRepository()),
+    );
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Match'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sin puntuación de similitud'), findsOneWidget);
+    // Each selected name appears in both the dropdown and its summary card.
+    expect(find.text('Arenal del Chimborazo'), findsNWidgets(2));
+    expect(find.text('Desierto de Atacama'), findsNWidgets(2));
+
+    await tester.tap(find.byType(DropdownButtonFormField<String>).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cráter Haughton').last);
+    await tester.pumpAndSettle();
+
+    // The selected name appears in both the dropdown and its summary card.
+    expect(find.text('Cráter Haughton'), findsNWidgets(2));
+  });
 }
 
 class _FakeLocationRepository implements LocationRepository {

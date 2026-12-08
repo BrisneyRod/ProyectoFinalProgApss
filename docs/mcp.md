@@ -1,6 +1,6 @@
 # Servidor MCP local — MarsMatch
 
-**Estado:** propuesta implementada en la rama local `feat/integrante-1-mcp`; pendiente de revisión cruzada antes de integrarla.
+**Estado:** implementado e integrado en `main` mediante el PR #3, fusionado el 2026-12-07. La revisión del código y la CI de integración quedaron registradas en GitHub; la aceptación académica del diseño MCP aún debe confirmarse en los documentos compartidos.
 **Responsable:** Integrante 1.
 **Alcance:** consulta de solo lectura de la base SQLite NASA POWER para apoyar el desarrollo y la inspección de datos. No forma parte del runtime de la app Android.
 
@@ -75,7 +75,7 @@ Ejemplos de llamadas en el Inspector:
 
 El 2026-12-07 se ejecutó `uv run --project mcp_server pytest -q`: **7 pruebas pasaron** en total. Tres conectan un cliente MCP en memoria y verifican las herramientas con la base empaquetada y una fixture sintética. Cuatro cubren el parser y el constructor SQLite: archivo completo, coordenadas incorrectas, valor fuera de rango, generación de 15 552 observaciones, conversión de `-999` a `NULL` y fecha de fin de febrero bisiesto.
 
-El workflow `.github/workflows/flutter-ci.yml` ejecuta `uv sync --project mcp_server --extra dev` y `uv run --project mcp_server pytest -q` además de las comprobaciones de Flutter. La ejecución de CI sobre la rama combinada queda pendiente hasta publicar esta integración.
+El workflow `.github/workflows/flutter-ci.yml` ejecuta análisis, pruebas Flutter, pruebas Python y compilación del APK en cada pull request a `main`. La ejecución de CI del PR #3 terminó correctamente: [run 47937652167](https://github.com/BrisneyRod/ProyectoFinalProgApss/actions/runs/47937652167). El registro de esta integración y las comprobaciones manuales comunicadas por el equipo están en [`docs/evidencia_integracion.md`](evidencia_integracion.md).
 
 Referencias oficiales consultadas:
 

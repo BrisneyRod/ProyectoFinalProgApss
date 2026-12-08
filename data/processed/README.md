@@ -15,6 +15,6 @@ El esquema relaciona `locations`, `variables`, `data_sources` y `observations`. 
 
 ## Estado de implementación
 
-La base empaquetada, los modelos de dominio, `LocationRepository`, `SqliteLocationRepository`, el explorador y el detalle ambiental ya están implementados en la rama del Integrante 1 y forman parte del PR #2. Están pendientes de revisión e integración; no son implementación faltante. Las pruebas del repositorio están en `test/features/locations/data/local/sqlite_location_repository_test.dart`.
+La base empaquetada, los modelos de dominio, `LocationRepository`, `SqliteLocationRepository`, el explorador y el detalle ambiental están implementados e integrados en `main` mediante el PR #3. Las pruebas del repositorio están en `test/features/locations/data/local/sqlite_location_repository_test.dart`.
 
 El estado `validated` solo representa las comprobaciones acotadas de archivo, metadatos, faltantes y plausibilidad descritas en [`docs/validacion_ubicaciones.md`](../../docs/validacion_ubicaciones.md). No certifica mediciones de estaciones locales, representatividad geológica ni equivalencia con Marte. NASA POWER sigue siendo un producto de grilla/modelo.
