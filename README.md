@@ -70,3 +70,7 @@ El estado contra los criterios del curso y las tareas de cierre está en [`docs/
 - [Arquitectura](docs/arquitectura.md), [contratos de datos](docs/contratos_datos.md) y [validación de ubicaciones](docs/validacion_ubicaciones.md)
 - [Seguridad](docs/seguridad.md), [MCP](docs/mcp.md) y [Agent Skill](.agents/skills/marsmatch-delivery-review/SKILL.md)
 - [Bitácora de IA](docs/bitacora_ia.md), [evidencia de integración](docs/evidencia_integracion.md) y [checklist de rúbrica](docs/checklist_rubrica.md)
+
+## Créditos y licencia
+
+Las fuentes de datos y componentes de terceros identificados están descritos en [CREDITS.md](CREDITS.md). El proyecto aún requiere que sus autores elijan una licencia de distribución.
