@@ -12,7 +12,7 @@
 | URLs de fuentes | Salida de la aplicación a sitio externo | Se muestran referencias de procedencia; abrirlas depende de una acción del usuario. | Mantener enlaces HTTPS y revisar las fuentes al actualizar los datos. |
 | Dependencias | Vulnerabilidades conocidas o paquetes alterados | Lockfiles de Dart y Python; workflow OSV en PR, push a `main` y semanal. Los checks de PR #5 pasaron. | Revisar alertas y actualizar con pruebas; OSV no es una auditoría integral. |
 | Secretos y datos personales | Filtración de credenciales o información personal | La app no requiere login ni recoge datos personales; `.env.example` no contiene secretos. | No se registró una auditoría completa del historial ni el estado de secret scanning en GitHub. No subir `.env` real. |
-| Rama `main` | Cambios sin revisión o con CI fallida | CI y PRs forman parte del flujo documentado. | A la fecha de esta revisión no hay reglas de protección activas; configurar PR obligatorio y checks en GitHub Settings → Branches/Rulesets. |
+| Rama `main` | Cambios sin revisión o con CI fallida | La regla de protección de `main` exige pull request y una aprobación para el último cambio; se aplica a administradores. | GitHub no mostró los checks Flutter CI/OSV para agregarlos como requisitos. Mantener la revisión requerida y configurar checks obligatorios si GitHub los ofrece. |
 
 ## Configuración
 
