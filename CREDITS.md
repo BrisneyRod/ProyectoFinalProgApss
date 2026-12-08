@@ -13,4 +13,4 @@ MarsMatch is an educational project. This file records the external data source 
 
 ## Project license decision
 
-No project-level `LICENSE` has been selected in this repository snapshot. The project authors must choose and add one before redistribution; this notice does not grant a new license to the MarsMatch source code.
+The project authors agreed to use the MIT License. The project-level terms are in [`LICENSE`](LICENSE), with the GitHub account names `BrisneyRod` and `dgakj` listed as copyright holders.
