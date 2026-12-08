@@ -73,4 +73,4 @@ El estado contra los criterios del curso y las tareas de cierre está en [`docs/
 
 ## Créditos y licencia
 
-Las fuentes de datos y componentes de terceros identificados están descritos en [CREDITS.md](CREDITS.md). El proyecto aún requiere que sus autores elijan una licencia de distribución.
+Las fuentes de datos y componentes de terceros identificados están descritos en [CREDITS.md](CREDITS.md). El código del proyecto se distribuye bajo la licencia [MIT](LICENSE).
