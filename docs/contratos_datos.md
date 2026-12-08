@@ -1,13 +1,13 @@
 ﻿# Contratos compartidos de datos — MarsMatch
 
-**Estado:** borrador v0.1; propuesta de interfaz pendiente de acuerdo de ambos integrantes  
-**Versión:** 0.1  
+**Estado:** borrador actualizado contra la implementación integrada; revisión formal conjunta del contrato no registrada
+**Versión:** 0.2
 **Responsables:** compartido (integrantes 1 y 2)  
 **Relacionado con:** `docs/arquitectura.md`, `spec/spec.md`
 
 ## 1. Propósito
 
-Acordar qué información necesita la interfaz y qué entrega el área de datos. Este documento establece contratos conceptuales para que las partes puedan desarrollarse sin depender de detalles internos de almacenamiento o diseño visual. Los nombres son propuestas y se convertirán en tipos Dart después de aprobarse.
+Registrar qué información necesita la interfaz y qué entrega el área de datos, sin depender de detalles internos de almacenamiento o diseño visual. Los tipos y consultas de las secciones siguientes corresponden a la implementación Dart actual; cualquier cambio futuro debe revisarse por ambos responsables.
 
 ## 2. Identificadores de ubicaciones
 
@@ -29,9 +29,9 @@ Las coordenadas que se utilizarán para extraer los datos se guardarán junto a 
 La interfaz necesita dos consultas principales:
 
 - `listLocations()` entrega una lista estable de ubicaciones, incluso si alguna todavía no tiene variables validadas.
-- `getLocationDetail(locationId)` entrega la ficha de una ubicación, sus variables disponibles, cobertura, fuentes y limitaciones. Para un ID inexistente entrega un resultado explícito de “no encontrada”.
+- `getLocationDetail(locationId)` entrega la ficha de una ubicación, sus variables disponibles, cobertura, fuentes y limitaciones. Para un ID inexistente devuelve `null`.
 
-Las operaciones pueden ser asíncronas. El ViewModel presenta estados de carga, éxito vacío/error y éxito con datos; no expone objetos SQL ni errores internos de SQLite.
+Las operaciones son asíncronas. La capa de presentación maneja carga, resultado y error; no expone objetos SQL ni errores internos de SQLite. El repositorio encapsula fallos en `LocationRepositoryException`.
 
 ## 4. Tipos de datos conceptuales
 
@@ -45,7 +45,7 @@ Las operaciones pueden ser asíncronas. El ViewModel presenta estados de carga, 
 ### `LocationDetail`
 
 - `location: LocationSummary`
-- `coordinates: Coordinates?` (coordenadas de extracción validadas; no necesariamente se mostrarán al usuario)
+- `coordinates: Coordinates` (coordenadas asociadas a la ubicación)
 - `variables: List<VariableSeries>`
 - `sources: List<DataSourceInfo>`
 - `coverage: DateRange?`
@@ -79,7 +79,7 @@ Las operaciones pueden ser asíncronas. El ViewModel presenta estados de carga, 
 
 ### Estados de consulta
 
-Una consulta no debe mezclar error con lista vacía. Se representará como estado de carga, resultado exitoso (con datos o sin datos) o error recuperable con mensaje apto para usuario. El detalle de la implementación queda a cargo de la capa de presentación.
+Una consulta no debe mezclar error con lista vacía. La interfaz representa carga, éxito (con o sin datos) y error recuperable con mensaje apto para usuario.
 
 ## 5. Reglas de compatibilidad
 
@@ -104,7 +104,7 @@ La interfaz ya consulta el repositorio de datos real. Las fixtures siguen siendo
 
 La capa de datos valida cobertura, coordenadas, unidades y procedencia dentro de los límites de `docs/validacion_ubicaciones.md`. La comparación con Marte, los gráficos derivados, el ranking y cualquier puntuación siguen condicionados a una actualización aprobada con fuentes y método reproducible.
 
-## 8. Aprobación
+## 8. Revisión y evolución
 
-Este documento es una propuesta de contratos. Ambos integrantes deben revisarlo y acordar los cambios antes de tratarlo como interfaz estable para desarrollo paralelo.
+Esta versión describe los tipos y operaciones observados en el código integrado. No implica aprobación del profesor. Antes de cambiar IDs, campos, semántica o consumidores, ambos integrantes deben revisar el cambio y actualizar este documento, la implementación y sus pruebas.
 

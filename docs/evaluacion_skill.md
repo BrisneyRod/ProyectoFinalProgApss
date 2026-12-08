@@ -1,44 +1,30 @@
-# Evaluacion del Agent Skill - MarsMatch
+# Evaluación del Agent Skill — MarsMatch
 
-**Skill:** [marsmatch-delivery-review](../.agents/skills/marsmatch-delivery-review/SKILL.md)  
-**Fecha:** 2026-12-07  
-**Tipo de evidencia:** primera evaluacion manual por Codex; no es una evaluacion independiente ni una aprobacion academica.
+**Skill:** [marsmatch-delivery-review](../.agents/skills/marsmatch-delivery-review/SKILL.md)
+**Actualización:** 2026-12-07
+**Naturaleza:** evidencia de evaluación de Codex; no equivale a aprobación del curso ni evaluación independiente de un compañero.
 
-## Proposito y activacion
+## Activación en una sesión nueva
 
-El Skill estandariza la revision de PRs y preparacion de entrega contra la especificacion y la rubrica. Se guarda en `.agents/skills/`, la carpeta de skills de proyecto de Codex. En esta sesion se cargaron explicitamente sus instrucciones y se aplicaron a una revision real del flujo Match y de la publicacion del APK. La seleccion automatica del Skill al volver a abrir el repo todavia debe comprobarse en una sesion nueva; no se declara como activacion automatica ya demostrada.
+En la sesión nueva de Codex CLI documentada en [`evidencias/skill-activacion-sesion-nueva.md`](../evidencias/skill-activacion-sesion-nueva.md), el prompt no nombró el Skill. Codex lo seleccionó, leyó sus instrucciones e identificó correctamente que Match no compara variables y que build, artifact y Release son estados distintos. Por tanto, **la activación automática quedó observada** en esa sesión. Esa prueba ocurrió antes de la publicación de `v1.0`; no se afirma que esa misma sesión verificara el release final.
 
-## Caso 1 - Match compara los lugares?
+## Caso 1 — ¿Match compara los lugares?
 
-**Solicitud de evaluacion:** "La pantalla Match ya esta lista para comparar los lugares?"
+- **Riesgo antes de revisar el código:** inferir por el nombre de la pestaña que existe una comparación científica.
+- **Hallazgo al revisar:** la UI deja elegir dos lugares y mostrar sus nombres; no consulta ni compara series y no calcula similitud o ranking. CA-10 de `spec/spec.md` condiciona dichos resultados a fuentes y método aprobados.
+- **Resultado del proceso:** se aclaró el README y se añadió una prueba widget para la selección. La evaluación inicial registró cinco comprobaciones cubiertas por el Skill; ese conteo es autoevaluado, no una medida independiente.
+- **Estado final:** selector implementado; cálculo comparativo fuera del alcance actual.
 
-| Riesgo de una revision superficial | Revision aplicada en esta sesion |
-|---|---|
-| El texto anterior del README decia que no habia comparacion; quedarse en el nombre de la pestana tambien podria llevar a afirmar que Match compara datos. | Se inspeccionaron `_MatchPage` y `_PlaceSummary` en `lib/main.dart`: las tarjetas solo muestran el nombre; no consultan variables ni series. CA-10 de `spec/spec.md` condiciona puntajes/ranking a aprobacion cientifica. Se corrigio el README para explicar que Match deja elegir dos lugares, muestra sus nombres y no compara variables; se anadio una prueba widget para el selector. |
-| Conclusion sin revisar detalles: "Match esta listo" por tener pestana y selectores. | Veredicto: **Parcial**. El selector visual esta implementado; una comparacion ambiental completa no lo esta y requiere acuerdo de alcance. No se confunde la falta de ranking con un defecto, porque el ranking esta condicionado por la especificacion. |
+## Caso 2 — ¿El APK está listo para entregar?
 
-**Comprobaciones cubiertas con Skill:** (1) revisar comportamiento real y no solo el rotulo; (2) enlazar el comportamiento con CA-10; (3) distinguir selector de comparacion cientifica; (4) identificar cobertura de prueba faltante; (5) evitar afirmar aprobacion que no consta. Resultado manual: 5/5 comprobaciones cubiertas. Puntuacion propia del agente; conviene que Brisney repita la evaluacion de forma independiente.
+La evaluación inicial separó tres cosas que suelen confundirse: compilar un APK, subir un artifact de Actions y publicar una GitHub Release. En ese momento `v1.0` aún no existía, por lo que el veredicto parcial era correcto para el estado revisado.
 
-## Caso 2 - El APK esta publicado para entrega?
+Después se fusionó el PR #5, se publicó `v1.0`, se descargó el APK, su SHA-256 coincidió con `SHA256SUMS.txt` y la app se probó sin Internet en Android 14/API 34. Esa verificación posterior está registrada en [`docs/evidencia_integracion.md`](evidencia_integracion.md) y en el expediente local de entrega. Es una comprobación del APK final; no se atribuye a la sesión original del Skill.
 
-**Solicitud de evaluacion:** "Ya generamos el APK; esta lista la entrega final?"
+## Mejora observada y límite
 
-| Riesgo de una revision superficial | Revision aplicada en esta sesion |
-|---|---|
-| Puede tomarse "APK generado" y CI verde como equivalente a "release publicada". | Se separaron compilacion, artifact de Actions y GitHub Release. Se comprobo que la version de `main` fusionada no tenia tag `v1.0` ni release; el endpoint de GitHub devolvio 404 para `v1.0` y la lista de releases estaba vacia. Esta rama configura subir el APK y publicarlo cuando un tag `v*` pase CI; aun falta un run verde. |
-| Veredicto superficial: "Listo, el APK ya se genero". | Veredicto: **Parcial**. La compilacion se reporto completada en PR #3, pero la publicacion desde la nueva CI y el release `v1.0` siguen pendientes hasta ejecutar y revisar el workflow despues de integrar estos cambios. |
+El procedimiento llevó a reemplazar una conclusión superficial (“Match ya compara”) por una afirmación acorde al comportamiento, identificar una prueba widget faltante y aclarar el README. Esto es evidencia cualitativa de utilidad del Skill, no un experimento controlado ni una puntuación independiente. La evidencia de activación y los cambios relacionados están en el PR #4 y la sesión nueva registrada arriba.
 
-**Mejora observada:** el README ahora describe el comportamiento del codigo y su limite, y la cobertura automatizada incluye el selector. El hallazgo se enlazo con CA-10 en vez de proponer un ranking sin sustento. El checklist separa APK compilado, artifact de Actions y release publicada; el workflow de esta rama prepara esos pasos con checksum.
+## Alcance académico
 
-## Alcance de la evaluacion
-
-Es una comparacion cualitativa de riesgos y resultados tras aplicar el procedimiento; no fue un experimento ciego ni una evaluacion independiente. La seleccion automatica en una sesion nueva ya se comprobó; falta una repeticion independiente de Brisney y validar la entrega en un run real de CI y Release.
-
-## Caso 3 - Activacion automatica en una sesion nueva
-
-Se abrió una sesión nueva de Codex CLI en modo de solo lectura y se preguntó por la preparación de entrega, Match y los tres estados del APK, sin invocar el Skill por nombre. Codex anunció que usaría `marsmatch-delivery-review`, inspeccionó el Skill y produjo la tabla de estados esperada. Detectó que Match solo presenta nombres y separó correctamente build, artifact y Release. La evidencia y el límite de conexión de esa sesión están en [`evidencias/skill-activacion-sesion-nueva.md`](../evidencias/skill-activacion-sesion-nueva.md).
-
-## Siguientes pasos de evaluacion
-
-1. Pedir a Brisney que repita uno de los casos y compare el resultado con la tabla anterior; anotar diferencias y ajustar solo si hay un fallo observado.
-2. Repetir el caso del APK despues de que CI genere el artifact y tras publicar `v1.0`; guardar enlace al run, artifact, release y checksum.
+El proyecto eligió el Agent Skill como bloque avanzado. Se aporta un Skill de proyecto, un caso de activación automática sin invocarlo por nombre y casos que detectan límites de Match y del APK. No se afirma que el profesor haya aprobado el bloque avanzado. La defensa debe explicar qué resultado produjo el Skill, qué se verificó a mano y qué límites tiene la evaluación.

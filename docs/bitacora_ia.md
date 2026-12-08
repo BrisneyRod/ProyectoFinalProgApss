@@ -1,5 +1,8 @@
 # Bitácora de uso de IA — MarsMatch
 
+**Nota de cierre (2026-12-07):** las entradas anteriores registran el estado en el momento de cada trabajo; sus frases de pendientes de artifact/Release son históricas. PR #4 y #5 ya están fusionados y v1.0 publicada. La verificación de la Release final, su hash y la prueba offline están resumidas al final de este archivo y en docs/evidencia_integracion.md. La regla de protección de `main` está activa con PR y aprobación obligatoria; GitHub no ofreció los checks de Flutter CI/OSV para agregarlos a la regla. La defensa sigue pendiente; ambos integrantes revisaron la retrospectiva integrada. No se afirma aprobación del profesor.
+
+
 **Estado:** borrador compartido; registrar aquí solo hechos observados y decisiones confirmadas.
 **Fecha de esta entrada:** 2026-12-07.
 
@@ -54,11 +57,11 @@
 
 **Solicitud:** completar tareas del Integrante 2 contra los extractos de rúbrica: Agent Skill con evidencia, modelo de seguridad, estado de interfaz/CI/cobertura/protección de `main`/APK desde CI, y README.
 
-**Uso del agente:** se creó `.agents/skills/marsmatch-delivery-review/SKILL.md` para revisar PRs y entregas contra requisitos y evidencia; se aplicó manualmente a Match y al estado de publicación del APK. El resultado y dos escenarios están en `docs/evaluacion_skill.md`. Esta sesión cargó las instrucciones explícitamente: la selección automática al reabrir el repositorio y una repetición independiente siguen pendientes.
+**Uso del agente:** se creó `.agents/skills/marsmatch-delivery-review/SKILL.md` para revisar PRs y entregas contra requisitos y evidencia; se aplicó manualmente a Match y al estado de publicación del APK. El resultado y dos escenarios están en `docs/evaluacion_skill.md`. En esa evaluación inicial se cargaron las instrucciones explícitamente. Después, una sesión nueva de Codex CLI seleccionó el Skill automáticamente; el método y resultado están en `docs/evaluacion_skill.md` y `evidencias/skill-activacion-sesion-nueva.md`. La evaluación independiente del compañero no está registrada.
 
 **Cambios:** se prepararon `docs/seguridad.md`, `.env.example`, `.coveragerc`, workflow OSV para `pubspec.lock` y `mcp_server/uv.lock`, reportes de cobertura Flutter/Python, artifact del APK con SHA-256 y job de GitHub Release al publicar un tag `v*`. El README enlaza al equipo, Skill, CI, seguridad, evidencia y checklist de rúbrica. Se añadieron dos pruebas widget para selección Match y favoritos durante la sesión.
 
-**Verificación ejecutada en esta rama:** `flutter analyze lib/main.dart test/widget_test.dart` terminó sin problemas. `uv run --project mcp_server pytest -q --cov --cov-report=term-missing --cov-report=xml:coverage/python.xml` pasó siete pruebas y reportó 87% total (89% paquete MCP; 85% constructor de datos). Dos intentos de `flutter test --coverage` no produjeron salida durante más de 45 segundos y se interrumpieron; por tanto, las dos pruebas widget nuevas requieren confirmación en CI. El run OSV, la creación real del Release, los ajustes de protección de `main` y las capturas del emulador también están pendientes.
+**Verificación ejecutada en esta rama:** `flutter analyze lib/main.dart test/widget_test.dart` terminó sin problemas. `uv run --project mcp_server pytest -q --cov --cov-report=term-missing --cov-report=xml:coverage/python.xml` pasó siete pruebas y reportó 87% total (89% paquete MCP; 85% constructor de datos). Dos intentos de `flutter test --coverage` en esa rama no produjeron salida durante más de 45 segundos y se interrumpieron. Posteriormente, Flutter CI del PR #4 y el workflow de la Release `v1.0` terminaron correctamente, ejecutando las pruebas y el build definidos en el workflow. Al corte de esta entrada aún estaban pendientes el run OSV, el Release, la protección de `main` y las capturas; esos pendientes se actualizaron en las entradas siguientes. No se afirma que la protección se haya configurado.
 
 **Límite de la evidencia:** no se inventó aprobación del profesor ni resultado de escaneo, release o prueba automática. El conector no permitió leer la protección de ramas. La evaluación del Skill es una autoevaluación manual, no evidencia académica independiente.
 
@@ -70,4 +73,13 @@
 
 **Evaluación del Skill:** en una sesión nueva de Codex CLI, con un prompt que no nombraba el Skill, Codex lo seleccionó automáticamente y distinguió selector Match, build, artifact y Release. El resultado está registrado en [`docs/evaluacion_skill.md`](evaluacion_skill.md) y [`evidencias/skill-activacion-sesion-nueva.md`](../evidencias/skill-activacion-sesion-nueva.md). Esa sesión no pudo consultar la API de GitHub por un error de conexión.
 
-**Estado remoto:** el commit `69007e4` se subió a la rama del PR #4. Su ejecución de Flutter CI seguía en curso durante esta actualización; el artifact de CI, el escaneo OSV y la Release aún requieren comprobación remota. No se afirma aprobación del profesor.
+**Estado remoto al corte de esa actualización:** el commit `69007e4` se subió a la rama del PR #4 y su CI seguía en curso. Artifact, OSV y Release estaban pendientes entonces; el estado posterior está registrado en la entrada de cierre de este archivo. No se afirma aprobación del profesor.
+
+
+## Entrada de cierre — PR #5 y Release v1.0
+
+**Hechos verificados:** PR #5 agregó la licencia MIT y actualizó documentación de créditos. Se fusionó en `main` como `d1bb1a6124e254da6373e77fc892c930a6038825`. Flutter CI y OSV de PR #5 pasaron. El tag `v1.0` ejecutó Flutter CI #47967746875; `verify` y `publish-release` terminaron correctamente y GitHub publicó el APK junto con `SHA256SUMS.txt`.
+
+**Verificación manual posterior:** se descargó la APK de esa Release, se comparó su SHA-256 con el archivo de sumas y se instaló en emulador Android 14/API 34. Con Wi-Fi y datos móviles desactivados cargaron Inicio, el catálogo de seis lugares y el detalle ambiental de Arenal; después se restauró la conectividad. La evidencia visual está en `evidencias/marsmatch-v1.0-*-offline.png`; pasos, hash y límites están en [`docs/evidencia_integracion.md`](evidencia_integracion.md).
+
+**Límites:** esta comprobación describe la APK final en un emulador, no todos los dispositivos Android. No se configuró protección de `main`, no se realizó escaneo reproducible de todo el historial Git y no se obtuvo aprobación del profesor.

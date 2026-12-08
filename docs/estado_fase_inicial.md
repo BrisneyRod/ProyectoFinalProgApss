@@ -1,5 +1,7 @@
 # Estado de la fase inicial compartida — MarsMatch
 
+**Nota de vigencia (2026-12-07):** este archivo conserva el registro de la fase inicial y varios pendientes corresponden a ese corte. El estado actual del cierre está en docs/checklist_rubrica.md y docs/evidencia_integracion.md: PR #4 y #5 fusionados, Release v1.0 publicada; la retrospectiva compartida fue revisada por ambos, la regla de protección de `main` está activa pero aún sin checks CI obligatorios y la presentación/defensa no se ha realizado. No usar las tablas históricas de abajo como estado actual.
+
 **Fase:** idea y alcance (fase 1 del ciclo del curso), con borradores de fases posteriores preparados para facilitar la coordinación.  
 **Repositorio oficial:** `https://github.com/BrisneyRod/ProyectoFinalProgApss.git`  
 **Plataforma acordada por el integrante 1:** Flutter para Android, entrega objetivo APK.

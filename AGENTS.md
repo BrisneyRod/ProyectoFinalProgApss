@@ -1,4 +1,4 @@
-﻿# Instrucciones para agentes — MarsMatch
+# Instrucciones para agentes — MarsMatch
 
 ## Contexto y fuente de verdad
 
@@ -24,4 +24,4 @@ El usuario de este espacio es el **integrante 1**. La identidad de quien usa otr
 
 ## Estado del proyecto
 
-La propuesta, SDD/BDD, arquitectura, contratos y división de tareas están en elaboración/revisión. Consulta sus estados en `docs/estado_fase_inicial.md`. La aprobación del usuario actual no sustituye la revisión del compañero ni la aprobación académica del profesor.
+La app integrada y la licencia MIT están en main; la Release v1.0 con APK y checksum está publicada. La prueba offline de la Release y sus límites están en docs/evidencia_integracion.md. Match no calcula similitud ni ranking y Favoritos son temporales. La regla de protección de main exige pull request y aprobación del último cambio; GitHub aún no permitió añadir los checks de CI a la regla. La retrospectiva compartida fue revisada por ambos integrantes. La presentación final y el guion están incluidos en `presfin/`; falta su revisión final y realizar la defensa.

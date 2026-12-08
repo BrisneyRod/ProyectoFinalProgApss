@@ -1,4 +1,4 @@
-﻿# Propuesta del proyecto: MarsMatch
+# Propuesta del proyecto: MarsMatch
 
 **Nombre:** MarsMatch — Encuentra Marte en la Tierra  
 **Curso:** Programación Asistida de Aplicaciones, USFQ, semestre 2026-10  
@@ -50,7 +50,7 @@ Las condiciones de Marte y la selección de variables comparables todavía requi
 - El diseño permite explicar las decisiones, los límites de los datos y, si se incluye, el cálculo de similitud.
 - La solución se mantiene acotada y sin servicios de pago.
 
-Los criterios verificables y escenarios Given/When/Then están redactados en `spec/spec.md` y `spec/escenarios_bdd.md`; ambos documentos siguen pendientes de revisión y acuerdo entre los integrantes. El equipo decidió continuar sin aprobación del profesor.
+Los criterios verificables y escenarios Given/When/Then están redactados en `spec/spec.md` y `spec/escenarios_bdd.md`; ambos integrantes revisaron y acordaron esos documentos. El equipo decidió continuar sin aprobación del profesor.
 
 ## Fuera de alcance por ahora
 
@@ -69,6 +69,6 @@ El integrante 1 liderará la investigación y validación de datos, el análisis
 - Elegir y citar referencias oficiales para las condiciones ambientales marcianas.
 - Determinar qué variables son comparables y a qué escala temporal y espacial.
 - Decidir si el índice de similitud y el ranking caben en el MVP después de justificar el método.
-- Definir la tarea recurrente del Agent Skill y cómo se medirá su mejora.
+- La tarea y evaluación cualitativa del Agent Skill están documentadas; una evaluación independiente no está disponible.
 - Confirmar fechas y condiciones de entrega con el aula virtual y el profesor.
-- Registrar los acuerdos reales de ambos integrantes sobre tema y alcance; no se obtuvo aprobación del profesor.
+- El equipo ya confirmó su acuerdo sobre tema, especificación y BDD; no se obtuvo aprobación del profesor.
