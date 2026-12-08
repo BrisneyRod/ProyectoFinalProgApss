@@ -86,8 +86,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Sin puntuación de similitud'), findsOneWidget);
-    expect(find.text('Arenal del Chimborazo'), findsOneWidget);
-    expect(find.text('Desierto de Atacama'), findsOneWidget);
+    // Each selected name appears in both the dropdown and its summary card.
+    expect(find.text('Arenal del Chimborazo'), findsNWidgets(2));
+    expect(find.text('Desierto de Atacama'), findsNWidgets(2));
 
     await tester.tap(find.byType(DropdownButtonFormField<String>).first);
     await tester.pumpAndSettle();
