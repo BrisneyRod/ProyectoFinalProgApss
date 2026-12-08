@@ -13,11 +13,11 @@ Aplicación educativa Flutter para Android que explora datos ambientales NASA PO
 
 Capturas reales del APK release instalado en el emulador Android:
 
-- [Inicio](evidencias/marsmatch-inicio.png)
-- [Catálogo de seis lugares](evidencias/marsmatch-catalogo.png)
-- [Ficha ambiental de Arenal, abierta sin conexión](evidencias/marsmatch-offline-detalle.png)
+- [Inicio de la Release v1.0, sin conexión](evidencias/marsmatch-v1.0-home-offline.png)
+- [Catálogo de seis lugares de la Release v1.0](evidencias/marsmatch-v1.0-catalogo-offline.png)
+- [Ficha ambiental de Arenal de la Release v1.0, sin conexión](evidencias/marsmatch-v1.0-detalle-offline.png)
 
-La configuración del emulador, el resultado y el alcance de la prueba sin Internet están en [`docs/evidencia_integracion.md`](docs/evidencia_integracion.md).
+La prueba se hizo en Android 14/API 34 con Wi-Fi y datos móviles desactivados. El procedimiento, el checksum y sus límites están en [`docs/evidencia_integracion.md`](docs/evidencia_integracion.md). La [Release v1.0](https://github.com/BrisneyRod/ProyectoFinalProgApss/releases/tag/v1.0) incluye la APK y `SHA256SUMS.txt`.
 
 ## Ejecutar
 
@@ -60,16 +60,17 @@ Las limitaciones científicas, el alcance de la validación de las seis fuentes 
 
 La interfaz integrada incluye Inicio, catálogo SQLite de seis lugares, fichas ambientales con selector de mes, valores/unidades, cobertura, fuentes y límites, Match y Favoritos. Match permite seleccionar dos lugares y ver sus nombres; no compara variables ambientales ni calcula similitud o ranking. Los Favoritos se conservan durante la sesión, no después de cerrar la app.
 
-El PR #3 integró la interfaz, SQLite, MCP y CI en `main`. El workflow analiza Flutter, ejecuta pruebas Flutter y Python y compila el APK en cada pull request a `main`. El flujo de catálogo y ficha también se verificó manualmente sin Internet; el registro y las limitaciones de la evidencia están en [`docs/evidencia_integracion.md`](docs/evidencia_integracion.md).
+El PR #3 integró interfaz, SQLite, MCP y CI; los PR #4 y #5 completaron automatización de entrega, documentación y licencia MIT. La Release `v1.0` está publicada. El flujo de catálogo y ficha de esa APK se verificó sin Internet; la evidencia y sus limitaciones están en [`docs/evidencia_integracion.md`](docs/evidencia_integracion.md).
 
-El estado contra los criterios del curso y las tareas de cierre está en [`docs/checklist_rubrica.md`](docs/checklist_rubrica.md).
+La regla de protección de `main` está activa: exige pull request, una aprobación del último cambio y aplica también a administradores. GitHub no mostró los checks de CI para agregarlos como requisitos; el checklist documenta ese pendiente. La retrospectiva integra los aportes de ambos y fue revisada por los dos. La presentación final y su guion están en [`presfin/`](presfin/); queda exponerla y hacer el demo en vivo. El checklist de entrega distingue los requisitos cumplidos y pendientes en [`docs/checklist_rubrica.md`](docs/checklist_rubrica.md).
 
 ## Documentación
 
 - [Especificación](spec/spec.md) y [escenarios BDD](spec/escenarios_bdd.md)
 - [Arquitectura](docs/arquitectura.md), [contratos de datos](docs/contratos_datos.md) y [validación de ubicaciones](docs/validacion_ubicaciones.md)
 - [Seguridad](docs/seguridad.md), [MCP](docs/mcp.md) y [Agent Skill](.agents/skills/marsmatch-delivery-review/SKILL.md)
-- [Bitácora de IA](docs/bitacora_ia.md), [evidencia de integración](docs/evidencia_integracion.md) y [checklist de rúbrica](docs/checklist_rubrica.md)
+- [Bitácora de IA](docs/bitacora_ia.md), [retrospectiva](docs/retrospectiva.md), [evidencia de integración](docs/evidencia_integracion.md) y [checklist de rúbrica](docs/checklist_rubrica.md)
+- [Presentación PowerPoint](presfin/MarsMatch_presentacion_final.pptx), [PDF](presfin/MarsMatch_presentacion_final.pdf) y [guion del demo](presfin/Guion_presentacion_y_demo.md)
 
 ## Créditos y licencia
 

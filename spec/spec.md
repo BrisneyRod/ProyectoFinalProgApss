@@ -1,6 +1,6 @@
-﻿# Especificación funcional y no funcional — MarsMatch
+# Especificación funcional y no funcional — MarsMatch
 
-**Estado:** borrador v0.1; pendiente de acuerdo de ambos integrantes. El equipo continuará sin aprobación del profesor y no se afirma que exista.
+**Estado:** requisitos y criterios revisados y acordados por ambos integrantes, según confirmación de Brisney. El equipo continúa sin aprobación del profesor y no se afirma que exista.
 **Versión:** 0.1  
 **Base:** `docs/propuesta.md`  
 **Plataforma objetivo:** Android, aplicación Flutter/Dart, entrega del MVP como APK.
@@ -86,9 +86,9 @@ La comparación con Marte, puntuaciones, ponderaciones y ranking solo se incorpo
 - Los seis CSV NASA POWER ya se incorporaron y pasaron los controles estructurales y de plausibilidad acotados que describe `docs/validacion_ubicaciones.md`. La representatividad espacial no queda certificada.
 - Las fichas presentan observaciones mensuales originales, unidades, período, fuentes y límites; no calculan agregaciones científicas nuevas.
 - El almacenamiento elegido e implementado es SQLite empaquetado, con copia local de solo lectura para la app Android.
-- Los modelos y el repositorio compartido ya están implementados y consumidos por la interfaz; `docs/contratos_datos.md` continúa como borrador hasta su aprobación formal.
+- Los modelos y el repositorio compartido ya están implementados y consumidos por la interfaz; `docs/contratos_datos.md` registra el contrato observado en el código y permanece como borrador sujeto a revisión conjunta.
 - El servidor MCP local de solo lectura está implementado, integrado en `main` y verificado por CI. Su aceptación académica debe contrastarse con la rúbrica del curso.
-- El Agent Skill propio sigue pendiente de definir, implementar y evaluar.
+- El Agent Skill propio está implementado y su evaluación cualitativa está documentada en docs/evaluacion_skill.md.
 - Los criterios de rendimiento, accesibilidad y versión mínima de Android deben concretarse con la rúbrica y el dispositivo de entrega.
 
 ## 8. Trazabilidad académica
@@ -96,7 +96,7 @@ La comparación con Marte, puntuaciones, ponderaciones y ranking solo se incorpo
 | Evidencia esperada | Relación con esta especificación |
 |---|---|
 | `docs/propuesta.md` | Problema, usuarios, MVP, flujo y organización del equipo |
-| `spec/spec.md` | Requisitos y criterios de aceptación; borrador pendiente de revisión y acuerdo |
+| `spec/spec.md` | Requisitos y criterios de aceptación revisados y acordados por ambos integrantes |
 | `spec/escenarios_bdd.md` | Comportamiento esperado expresado en Given/When/Then |
 | `docs/arquitectura.md` | Capas, patrón, persistencia y decisiones tecnológicas |
 | `test/` e `integration_test/` | Verificación automatizada de reglas y flujo principal |
