@@ -11,7 +11,13 @@ Aplicación educativa Flutter para Android que explora datos ambientales NASA PO
 
 ## Capturas
 
-Las capturas de Inicio, catálogo y ficha ambiental deben agregarse desde el emulador Android del equipo. No se incluyen imágenes de maqueta como si fueran capturas de la aplicación. La evidencia de la prueba sin Internet está descrita en [`docs/evidencia_integracion.md`](docs/evidencia_integracion.md).
+Capturas reales del APK release instalado en el emulador Android:
+
+- [Inicio](evidencias/marsmatch-inicio.png)
+- [Catálogo de seis lugares](evidencias/marsmatch-catalogo.png)
+- [Ficha ambiental de Arenal, abierta sin conexión](evidencias/marsmatch-offline-detalle.png)
+
+La configuración del emulador, el resultado y el alcance de la prueba sin Internet están en [`docs/evidencia_integracion.md`](docs/evidencia_integracion.md).
 
 ## Ejecutar
 

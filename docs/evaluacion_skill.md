@@ -32,10 +32,13 @@ El Skill estandariza la revision de PRs y preparacion de entrega contra la espec
 
 ## Alcance de la evaluacion
 
-Es una comparacion cualitativa de riesgos y resultados tras aplicar el procedimiento; no fue un experimento ciego ni una evaluacion independiente. La mejora debe comprobarse en un run real de CI y release. Una repeticion de Brisney y la activacion automatica en una sesion nueva aportarian evidencia independiente.
+Es una comparacion cualitativa de riesgos y resultados tras aplicar el procedimiento; no fue un experimento ciego ni una evaluacion independiente. La seleccion automatica en una sesion nueva ya se comprobó; falta una repeticion independiente de Brisney y validar la entrega en un run real de CI y Release.
+
+## Caso 3 - Activacion automatica en una sesion nueva
+
+Se abrió una sesión nueva de Codex CLI en modo de solo lectura y se preguntó por la preparación de entrega, Match y los tres estados del APK, sin invocar el Skill por nombre. Codex anunció que usaría `marsmatch-delivery-review`, inspeccionó el Skill y produjo la tabla de estados esperada. Detectó que Match solo presenta nombres y separó correctamente build, artifact y Release. La evidencia y el límite de conexión de esa sesión están en [`evidencias/skill-activacion-sesion-nueva.md`](../evidencias/skill-activacion-sesion-nueva.md).
 
 ## Siguientes pasos de evaluacion
 
-1. Despues de que la rama con el Skill este disponible en el repo, abrir una sesion nueva de Codex y pedir explicitamente `$marsmatch-delivery-review`; guardar captura o transcripcion donde se vea la seleccion/carga del Skill.
-2. Pedir a Brisney que repita uno de los casos y compare el resultado con la tabla anterior; anotar diferencias y ajustar solo si hay un fallo observado.
-3. Repetir el caso del APK despues de que CI genere el artifact y tras publicar `v1.0`; guardar enlace al run, artifact, release y checksum.
+1. Pedir a Brisney que repita uno de los casos y compare el resultado con la tabla anterior; anotar diferencias y ajustar solo si hay un fallo observado.
+2. Repetir el caso del APK despues de que CI genere el artifact y tras publicar `v1.0`; guardar enlace al run, artifact, release y checksum.

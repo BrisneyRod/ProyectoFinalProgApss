@@ -61,3 +61,13 @@
 **Verificación ejecutada en esta rama:** `flutter analyze lib/main.dart test/widget_test.dart` terminó sin problemas. `uv run --project mcp_server pytest -q --cov --cov-report=term-missing --cov-report=xml:coverage/python.xml` pasó siete pruebas y reportó 87% total (89% paquete MCP; 85% constructor de datos). Dos intentos de `flutter test --coverage` no produjeron salida durante más de 45 segundos y se interrumpieron; por tanto, las dos pruebas widget nuevas requieren confirmación en CI. El run OSV, la creación real del Release, los ajustes de protección de `main` y las capturas del emulador también están pendientes.
 
 **Límite de la evidencia:** no se inventó aprobación del profesor ni resultado de escaneo, release o prueba automática. El conector no permitió leer la protección de ramas. La evaluación del Skill es una autoevaluación manual, no evidencia académica independiente.
+
+### Actualización de verificación — PR #4, código `69007e4`
+
+**Corrección:** el test nuevo de Match encontró una excepción de layout: la fila de resúmenes pedía estirarse verticalmente dentro de una lista sin altura acotada. Se cambió su alineación a `CrossAxisAlignment.start`; después se ajustaron las expectativas del test porque el nombre aparece tanto en el selector como en la tarjeta resumen.
+
+**Verificaciones locales:** `flutter test --coverage` pasó las siete pruebas, `flutter analyze` no encontró problemas y `flutter build apk --release` generó el APK local. La instalación se comprobó en Android 14/API 34; con Wi-Fi y datos móviles desactivados cargaron Inicio, el catálogo SQLite y la ficha de Arenal. Con conectividad restaurada se abrió Match y se cambió su selector sin error. Capturas y hash del APK local están en `docs/evidencia_integracion.md` y `evidencias/`.
+
+**Evaluación del Skill:** en una sesión nueva de Codex CLI, con un prompt que no nombraba el Skill, Codex lo seleccionó automáticamente y distinguió selector Match, build, artifact y Release. El resultado está registrado en [`docs/evaluacion_skill.md`](evaluacion_skill.md) y [`evidencias/skill-activacion-sesion-nueva.md`](../evidencias/skill-activacion-sesion-nueva.md). Esa sesión no pudo consultar la API de GitHub por un error de conexión.
+
+**Estado remoto:** el commit `69007e4` se subió a la rama del PR #4. Su ejecución de Flutter CI seguía en curso durante esta actualización; el artifact de CI, el escaneo OSV y la Release aún requieren comprobación remota. No se afirma aprobación del profesor.
