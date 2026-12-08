@@ -25,9 +25,9 @@ Esto es pertinente a MarsMatch porque las pruebas de widgets existentes usan rep
 Comando para reproducirlo con un emulador conectado: `flutter test integration_test/app_test.dart -d <device-id>`.
 Resultado observado el 2026-12-08: **1 prueba E2E pasó** en el emulador Android 14 (API 34). La primera ejecución encontró una expectativa ambigua: «Lugares» aparece tanto en la barra superior como en la navegación inferior. Ajusté el test para comprobar las dos apariciones; en la siguiente ejecución el recorrido completo pasó. La integración se ejecuta localmente en un emulador y no se ha añadido al workflow de CI. Esta prueba no verifica diálogos nativos de permisos, comparación ambiental ni uso sin Internet. Flutter indica que el paquete oficial `integration_test` no puede interactuar con interfaces nativas del sistema.
 
-Durante la preparación corregí el import de `Scrollable` que faltaba y la expectativa «Cráter Haughton» por el nombre real «Cráter Haughton». El fallo de ejecución fue solamente del selector duplicado descrito arriba; no se detectó un defecto de la app en este recorrido.
+Durante la preparación corregí el import de `Scrollable` que faltaba y la expectativa del nombre de Haughton, que inicialmente estaba sin tilde. El fallo de ejecución fue solamente del selector duplicado descrito arriba; no se detectó un defecto de la app en este recorrido.
 
-**Archivos de la investigación:** `integration_test/app_test.dart`, `pubspec.yaml`, `pubspec.lock` y esta sección. El cambio todavía está en una rama local y no tiene commit ni PR.
+**Archivos de la investigación:** `integration_test/app_test.dart`, `pubspec.yaml`, `pubspec.lock` y esta sección. El cambio está publicado en la rama `research/e2e-android-journey` para revisión mediante pull request.
 
 ---
 
